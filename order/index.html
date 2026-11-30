@@ -3,71 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Place an Order — Bachata Bakery</title>
-  <meta name="description" content="Order custom sugar cookies, tres leches cake, or cinnamon rolls from Bachata Bakery.">
+  <title>Order Custom Cookies &amp; Cinnamon Rolls — Bachata Bakery</title>
+  <meta name="description" content="Order from Bachata Bakery in West Chester, PA — weekly cinnamon rolls &amp; tres leches ($8) or custom sugar cookies. Pickup at Artisan Exchange or Middletown, DE; cookies ship nationwide.">
+  <link rel="canonical" href="https://bachatabakery.com/order/">
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="Bachata Bakery">
-  <meta property="og:title"       content="Place an Order — Bachata Bakery">
-  <meta property="og:description" content="Submit a custom cookie order request. Review our pre-order guidelines first.">
+  <meta property="og:title"       content="Order Custom Cookies &amp; Cinnamon Rolls — Bachata Bakery">
+  <meta property="og:description" content="Based in West Chester, PA. Weekly Sun–Wed preorder plus custom cookies. Pickup West Chester or Middletown, DE.">
   <meta property="og:url"         content="https://bachatabakery.com/order/">
-  <meta property="og:image"       content="https://bachatabakery.com/assets/Nav-Banner-Image.webp">
-  <meta property="og:image:width"  content="1200">
-  <meta property="og:image:height" content="630">
-  <link rel="icon" href="../assets/logo-with-circular-background.png" type="image/png">
-  <link rel="stylesheet" href="../styles.css">
+  <meta property="og:image"       content="https://bachatabakery.com/assets/bachata-bakery-red-logo-landscape.jpeg">
+  <meta property="og:image:width"  content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:type"   content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bachatabakery.com/assets/bachata-bakery-red-logo-landscape.jpeg">
+<link rel="icon" href="../assets/bb-favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/bb-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261120g">
+  <script>
+    (function () {
+      var host = location.hostname || '';
+      var native = host.indexOf('dev.') === 0 || host === 'localhost' || host === '127.0.0.1';
+      try { native = native || new URLSearchParams(location.search).get('native') === '1'; } catch (e) {}
+      if (native) document.documentElement.classList.add('use-native-preorder');
+    })();
+  </script>
+  <style>
+    html.use-native-preorder #presale-jotform-intro,
+    html.use-native-preorder #presale-contact-form,
+    html.use-native-preorder #presale-jotform-wrap { display: none !important; }
+    html.use-native-preorder #presale-native-wrap { display: block !important; }
+  </style>
   <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Place an Order — Bachata Bakery",
-    "url": "https://bachatabakery.com/order/",
-    "dateModified": "2026-06-16",
-    "isPartOf": { "@type": "WebSite", "name": "Bachata Bakery", "url": "https://bachatabakery.com" }
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bachatabakery.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Order", "item": "https://bachatabakery.com/order/" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Weekly preorder menu",
+        "itemListElement": [
+          {
+            "@type": "Product",
+            "position": 1,
+            "name": "Cinnamon Rolls — Weekly Presale",
+            "url": "https://bachatabakery.com/presale/",
+            "offers": {
+              "@type": "Offer",
+              "url": "https://bachatabakery.com/order/",
+              "priceCurrency": "USD",
+              "price": "8.00",
+              "availability": "https://schema.org/PreOrder"
+            }
+          },
+          {
+            "@type": "Product",
+            "position": 2,
+            "name": "Tres Leches — Weekly Presale",
+            "url": "https://bachatabakery.com/order/",
+            "offers": {
+              "@type": "Offer",
+              "url": "https://bachatabakery.com/order/",
+              "priceCurrency": "USD",
+              "price": "8.00",
+              "availability": "https://schema.org/PreOrder"
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <nav class="nav" id="site-nav">
+  <nav class="nav" id="site-nav" aria-label="Main">
     <div class="nav-inner">
-      <a href="../" class="nav-logo">
-        <img src="../assets/logo-without-background-web.png" alt="Bachata Bakery" width="160" height="48">
-      </a>
+      <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
       <ul class="nav-links">
         <li><a href="../">Home</a></li>
         <li><a href="../products/">Products</a></li>
+        <li><a href="../presale/">Presale</a></li>
+        <li><a href="../cookie-class/">Cookie Class</a></li>
         <li><a href="../faq/">FAQ</a></li>
         <li><a href="../meet-the-baker/">Meet the Baker</a></li>
       </ul>
-      <a href="../order/" class="btn btn-primary nav-cta">Order Now</a>
-      <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="../" class="nav-logo" aria-label="Bachata Bakery home">
+        <img src="../assets/bb-logo-240.png" srcset="../assets/bb-logo-240.png 1x, ../assets/bb-logo-480.png 2x" alt="Bachata Bakery" width="240" height="228">
+      </a>
+      <div class="nav-util">
+        <a class="nav-text" href="https://www.instagram.com/bachatabakery" target="_blank" rel="noopener">@bachatabakery</a>
+        <a href="../order/" class="btn btn-primary nav-cta active" aria-current="page">Order Now</a>
+      </div>
     </div>
-    <nav class="nav-mobile">
+    <div class="nav-mobile" id="nav-mobile">
       <a href="../">Home</a>
       <a href="../products/">Products</a>
+      <a href="../presale/">Presale</a>
+      <a href="../cookie-class/">Cookie Class</a>
       <a href="../faq/">FAQ</a>
-      <a href="../order/" class="active">Order Now</a>
       <a href="../meet-the-baker/">Meet the Baker</a>
-    </nav>
+      <a href="../order/" class="active">Order Now</a>
+    </div>
   </nav>
 
+  <main id="main">
   <section class="page-hero page-hero--marquee">
-    <div class="hero-marquee" role="region" aria-label="New Flavor: Piña Colada Cinnamon Rolls now available!">
+    <div class="hero-marquee" role="region" aria-label="New Flavor: Choco Banana Cinnamon Rolls now available!" data-featured-flavor-label="New Flavor: Choco Banana Cinnamon Rolls now available!">
       <div class="hero-marquee-track">
         <p class="hero-marquee-copy">
-          <span>New Flavor: Piña Colada Cinnamon Rolls now available!</span>
-          <span aria-hidden="true">New Flavor: Piña Colada Cinnamon Rolls now available!</span>
-          <span aria-hidden="true">New Flavor: Piña Colada Cinnamon Rolls now available!</span>
-          <span aria-hidden="true">New Flavor: Piña Colada Cinnamon Rolls now available!</span>
+          <span>New Flavor: <span data-featured-flavor>Choco Banana</span> Cinnamon Rolls now available!</span>
+          <span aria-hidden="true">New Flavor: <span data-featured-flavor>Choco Banana</span> Cinnamon Rolls now available!</span>
+          <span aria-hidden="true">New Flavor: <span data-featured-flavor>Choco Banana</span> Cinnamon Rolls now available!</span>
+          <span aria-hidden="true">New Flavor: <span data-featured-flavor>Choco Banana</span> Cinnamon Rolls now available!</span>
         </p>
         <p class="hero-marquee-copy" aria-hidden="true">
-          <span>New Flavor: Piña Colada Cinnamon Rolls now available!</span>
-          <span>New Flavor: Piña Colada Cinnamon Rolls now available!</span>
-          <span>New Flavor: Piña Colada Cinnamon Rolls now available!</span>
-          <span>New Flavor: Piña Colada Cinnamon Rolls now available!</span>
+          <span>New Flavor: <span data-featured-flavor>Choco Banana</span> Cinnamon Rolls now available!</span>
+          <span>New Flavor: <span data-featured-flavor>Choco Banana</span> Cinnamon Rolls now available!</span>
+          <span>New Flavor: <span data-featured-flavor>Choco Banana</span> Cinnamon Rolls now available!</span>
+          <span>New Flavor: <span data-featured-flavor>Choco Banana</span> Cinnamon Rolls now available!</span>
         </p>
       </div>
     </div>
@@ -80,13 +147,13 @@
     <div class="container" style="max-width:860px">
 
       <!-- TAB NAV -->
-      <div class="tabs-nav" role="tablist">
-        <button class="tab-btn active" data-tab="tab-order" role="tab" aria-selected="true" aria-controls="tab-order">
+      <div class="tabs-nav" role="tablist" aria-label="Order type">
+        <button class="tab-btn active" id="tab-btn-order" data-tab="tab-order" role="tab" aria-selected="true" aria-controls="tab-order" tabindex="0">
           <span class="tab-emoji">&#128722;</span>
           Order Form
           <span class="tab-label">Tres Leches &amp; Cinnamon Rolls</span>
         </button>
-        <button class="tab-btn" data-tab="tab-cookies" role="tab" aria-selected="false" aria-controls="tab-cookies">
+        <button class="tab-btn" id="tab-btn-cookies" data-tab="tab-cookies" role="tab" aria-selected="false" aria-controls="tab-cookies" tabindex="-1">
           <span class="tab-emoji">&#127850;</span>
           Custom Cookie Request
           <span class="tab-label">Decorated sugar cookie sets</span>
@@ -96,7 +163,15 @@
       <!-- --------------------------------------------------- -->
       <!-- TAB 1: ORDER FORM (Tres Leches + Cinnamon Rolls)   -->
       <!-- --------------------------------------------------- -->
-      <div id="tab-order" class="tab-panel active" role="tabpanel">
+      <div id="tab-order" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-order">
+
+        <!-- Presale closed message -->
+        <div id="presale-closed" style="display:none;margin-bottom:var(--space-6)">
+          <div class="callout" style="border-left:4px solid var(--error,#c0392b)">
+            <div class="callout-title">Presale is currently closed</div>
+            <p class="body-md" id="presale-closed-copy">We're on vacation! The preorder window reopens <strong>September 6</strong> (Sunday–Wednesday weekly window, or until sold out).</p>
+          </div>
+        </div>
 
         <!-- Presale callout -->
         <div class="callout" style="margin-bottom:var(--space-6)" id="presale-open-callout">
@@ -104,12 +179,12 @@
           <p class="body-md">Weekly preorders open <strong>Sunday–Wednesday</strong> (or until sold out). Pickup the following week — details confirmed by email.</p>
         <div class="pickup-grid">
               <div class="pickup-item">
-                <div class="pickup-location">Middletown, DE</div>
-                <p class="body-md">Sundays · 1:00 PM – 4:00 PM</p>
-              </div>
-              <div class="pickup-item">
                 <div class="pickup-location">Artisan Exchange, West Chester, PA</div>
                 <p class="body-md">Saturdays · 10:00 AM – 1:00 PM</p>
+              </div>
+              <div class="pickup-item">
+                <div class="pickup-location">Middletown, DE</div>
+                <p class="body-md">Sundays · 1:00 PM – 4:00 PM</p>
               </div>
             </div>
         </div>
@@ -130,7 +205,7 @@
                 <div style="display:flex;gap:8px;margin-bottom:var(--space-2)">
                   <span class="chip">Classic</span>
                 </div>
-                <p class="flavor-detail">Traditional tres leches soaked in three milks with whipped cream topped with whipped cream, a dusting of cinnamon, and a cherry. The original, done right.</p>
+                <p class="flavor-detail">Traditional tres leches soaked in three milks, topped with whipped cream, a dusting of cinnamon, and a cherry. The original, done right.</p>
                 <p class="flavor-price">$8.00</p>
               </div>
               <div class="flavor-card">
@@ -146,7 +221,7 @@
                 <div style="display:flex;gap:8px;margin-bottom:var(--space-2)">
                   <span class="chip">Espresso</span>
                 </div>
-                <p class="flavor-detail">Espresso-soaked tres leches topped topped with whipped cream and a dusting of cinnamon espresso. Dessert and caffeine. You’re welcome.</p>
+                <p class="flavor-detail">Espresso-soaked tres leches topped with whipped cream and a dusting of cinnamon espresso. Dessert and caffeine. You’re welcome.</p>
                 <p class="flavor-price">$8.00</p>
               </div>
               <div class="flavor-card">
@@ -201,12 +276,12 @@
                 <p class="flavor-price">$8.00</p>
               </div>
               <div class="flavor-card">
-                <div class="flavor-name">Piña Colada</div>
+                <div class="flavor-name">Choco Banana</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--space-2)">
-                  <span class="chip">Pineapple</span>
-                  <span class="chip">Coconut</span>
+                  <span class="chip">Chocolate</span>
+                  <span class="chip">Banana</span>
                 </div>
-                <p class="flavor-detail">Pineapple-coconut cinnamon roll finished with piña colada cream cheese icing.</p>
+                <p class="flavor-detail">Banana-filled cinnamon roll with chocolate drizzle and chocolate cream cheese icing.</p>
                 <p class="flavor-price">$8.00</p>
               </div>
             </div>
@@ -241,17 +316,9 @@
           </div>
         </details>
 
-        <!-- Presale closed message (shown Thursday–Saturday) -->
-        <div id="presale-closed" style="display:none;margin-top:var(--space-6)">
-          <div class="callout" style="border-left:4px solid var(--error,#c0392b)">
-            <div class="callout-title">Presale is currently closed</div>
-            <p class="body-md">Weekly preorders open <strong>Sunday–Wednesday</strong> (or until sold out). Check back then to place your order — we can't wait to make something delicious for you!</p>
-          </div>
-        </div>
-
         <!-- Order form section (hidden when presale is closed) -->
         <div id="presale-form">
-          <div class="callout" style="margin-top:var(--space-6);margin-bottom:var(--space-5)">
+          <div class="callout" id="presale-jotform-intro" style="margin-top:var(--space-6);margin-bottom:var(--space-5)">
             <div class="callout-title">Payment processed securely via Square</div>
             <p class="body-md">Fill in your details below, then choose your items and complete payment on the next step. Pickup details will be confirmed by email no later than Wednesday.</p>
           </div>
@@ -262,20 +329,20 @@
               <div class="form-row">
                 <div class="form-group">
                   <label class="form-label" for="presale_first">First Name <span class="required">*</span></label>
-                  <input class="form-input" type="text" id="presale_first" required placeholder="First name">
+                  <input class="form-input" type="text" id="presale_first" name="given_name" autocomplete="given-name" required placeholder="First name">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="presale_last">Last Name <span class="required">*</span></label>
-                  <input class="form-input" type="text" id="presale_last" required placeholder="Last name">
+                  <input class="form-input" type="text" id="presale_last" name="family_name" autocomplete="family-name" required placeholder="Last name">
                 </div>
               </div>
               <div class="form-group">
                 <label class="form-label" for="presale_email">Email <span class="required">*</span></label>
-                <input class="form-input" type="email" id="presale_email" required placeholder="you@example.com">
+                <input class="form-input" type="email" id="presale_email" spellcheck="false" name="email" autocomplete="email" required placeholder="you@example.com">
               </div>
               <div class="form-group">
                 <label class="form-label" for="presale_phone">Phone Number <span class="required">*</span></label>
-                <input class="form-input" type="tel" id="presale_phone" required placeholder="(000) 000-0000">
+                <input class="form-input" type="tel" id="presale_phone" inputmode="tel" name="phone" autocomplete="tel" required placeholder="(000) 000-0000">
               </div>
             </div>
 
@@ -285,18 +352,14 @@
                 <label class="form-label">Pickup Location <span class="required">*</span></label>
                 <div class="radio-card-group">
                   <div class="radio-card">
-                    <input type="radio" id="presale_pickup_middletown" name="presale_deliveryOptions" value="Middletown, DE (Sundays from 1:00pm - 4:00pm)" required>
-                    <label for="presale_pickup_middletown">Middletown, DE &#8212; <strong>Sun 1&#8211;4 PM</strong></label>
-                  </div>
-                  <div class="radio-card">
-                    <input type="radio" id="presale_pickup_westchester" name="presale_deliveryOptions" value="Artisan Exchange, West Chester, PA (Saturdays from 10:00am - 1:00pm)">
+                    <input type="radio" id="presale_pickup_westchester" name="presale_deliveryOptions" value="Artisan Exchange, West Chester, PA (Saturdays from 10:00am - 1:00pm)" required>
                     <label for="presale_pickup_westchester">Artisan Exchange, West Chester, PA &#8212; <strong>Sat 10 AM&#8211;1 PM</strong></label>
                   </div>
+                  <div class="radio-card">
+                    <input type="radio" id="presale_pickup_middletown" name="presale_deliveryOptions" value="Middletown, DE (Sundays from 1:00pm - 4:00pm)">
+                    <label for="presale_pickup_middletown">Middletown, DE &#8212; <strong>Sun 1&#8211;4 PM</strong></label>
+                  </div>
                 </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="presale_time">What time will you be picking up? <span class="required">*</span></label>
-                <input class="form-input" type="time" id="presale_time" required>
               </div>
             </div>
 
@@ -317,6 +380,106 @@
               allowfullscreen
             ></iframe>
           </div>
+
+          <!-- Dev and ?native=1 show the Square form. Production keeps the Jotform handoff above. -->
+          <div id="presale-native-wrap" hidden>
+            <div id="sandbox-banner" class="callout no-sandbox" hidden>
+              <div class="callout-title">Sandbox mode — no real charges</div>
+              <p class="body-md">Use test card <strong>4111 1111 1111 1111</strong>, any future expiry, CVV <strong>111</strong>, ZIP <strong>12345</strong>. Card <strong>4000 0000 0000 0002</strong> simulates a decline.</p>
+            </div>
+            <form id="native-order-form" novalidate>
+              <div class="form-section">
+                <h2 class="form-section-title">Choose Your Treats</h2>
+                <p class="no-stock-note" id="stock-note" role="status" hidden></p>
+                <div id="menu-groups" aria-busy="true">
+                  <p class="body-md no-loading">Loading this week’s menu…</p>
+                </div>
+                <p class="no-field-error" id="items-error" role="alert"></p>
+              </div>
+              <div class="form-section">
+                <h2 class="form-section-title">Contact Information</h2>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="no_first">First Name <span class="required">*</span></label>
+                    <input class="form-input" type="text" id="no_first" name="given_name" autocomplete="given-name" required maxlength="60" aria-describedby="no_first-error">
+                    <p class="no-field-error" id="no_first-error"></p>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="no_last">Last Name <span class="required">*</span></label>
+                    <input class="form-input" type="text" id="no_last" name="family_name" autocomplete="family-name" required maxlength="60" aria-describedby="no_last-error">
+                    <p class="no-field-error" id="no_last-error"></p>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="no_email">Email <span class="required">*</span></label>
+                  <input class="form-input" type="email" id="no_email" name="email" autocomplete="email" spellcheck="false" required maxlength="180" placeholder="you@example.com" aria-describedby="no_email-error">
+                  <p class="no-field-error" id="no_email-error"></p>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="no_phone">Phone Number <span class="required">*</span></label>
+                  <input class="form-input" type="tel" id="no_phone" name="phone" autocomplete="tel" inputmode="tel" required placeholder="(000) 000-0000" aria-describedby="no_phone-error">
+                  <p class="no-field-error" id="no_phone-error"></p>
+                </div>
+              </div>
+              <div class="form-section">
+                <h2 class="form-section-title">Pickup</h2>
+                <fieldset class="form-group no-fieldset" aria-describedby="pickup-error">
+                  <legend class="form-label">Pickup Location <span class="required">*</span></legend>
+                  <div class="radio-card-group" id="pickup-options"></div>
+                  <p class="no-field-error" id="pickup-error"></p>
+                </fieldset>
+                <div class="form-group">
+                  <label class="form-label" for="no_time">Pickup Time <span class="required">*</span></label>
+                  <select class="form-input" id="no_time" required disabled aria-describedby="no_time-error">
+                    <option value="">Choose a location first</option>
+                  </select>
+                  <p class="no-field-error" id="no_time-error"></p>
+                </div>
+                <p class="form-hint" style="margin-top:0">Exact pickup address is confirmed by email no later than Wednesday.</p>
+              </div>
+              <div class="form-section">
+                <h2 class="form-section-title">Review &amp; Pay</h2>
+                <div class="no-summary" id="order-summary">
+                  <ul class="no-summary-lines" id="summary-lines">
+                    <li class="no-summary-empty">No items yet.</li>
+                  </ul>
+                  <div class="no-summary-total">
+                    <span>Total</span>
+                    <span id="summary-total">$0.00</span>
+                  </div>
+                </div>
+                <div id="captcha-wrap" class="no-captcha" tabindex="-1" hidden>
+                  <p class="form-label">Quick check before you pay <span class="required">*</span></p>
+                  <div id="captcha-container"></div>
+                  <p class="no-field-error" id="captcha-error" role="alert"></p>
+                </div>
+                <div id="wallets" class="no-wallets" hidden>
+                  <div id="apple-pay-button" class="no-apple-pay" hidden role="button" tabindex="0" aria-label="Pay with Apple Pay"></div>
+                  <div id="google-pay-button" hidden></div>
+                  <div id="cash-app-pay" hidden></div>
+                  <p class="no-divider"><span>or pay with card</span></p>
+                </div>
+                <div id="card-container" class="no-card">
+                  <p class="body-md no-loading">Loading secure payment form…</p>
+                </div>
+                <button type="submit" id="pay-btn" class="btn btn-primary no-pay-btn" disabled>Pay $0.00</button>
+                <p id="form-status" class="no-status" role="status" aria-live="polite"></p>
+                <p class="form-hint no-secure-note">Payments are processed securely by Square. Card details never touch our servers.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="order-confirmation" class="no-confirmation" hidden tabindex="-1">
+          <p class="label" style="color:var(--primary)">Order Confirmed</p>
+          <h2 class="display-sm">¡Gracias, <span id="confirm-name"></span>!</h2>
+          <p class="body-lg">Your order <strong id="confirm-ref"></strong> is paid. A receipt is on its way to <strong id="confirm-email"></strong>.</p>
+          <div class="no-summary">
+            <ul class="no-summary-lines" id="confirm-lines"></ul>
+            <div class="no-summary-total"><span>Total paid</span><span id="confirm-total"></span></div>
+          </div>
+          <p class="body-md"><strong>Pickup:</strong> <span id="confirm-pickup"></span></p>
+          <p class="body-md"><a id="confirm-receipt" href="#" target="_blank" rel="noopener">View your Square receipt →</a></p>
         </div>
 
       </div><!-- /tab-order -->
@@ -324,7 +487,7 @@
       <!-- --------------------------------------------------- -->
       <!-- TAB 2: CUSTOM COOKIE REQUEST                       -->
       <!-- --------------------------------------------------- -->
-      <div id="tab-cookies" class="tab-panel" role="tabpanel">
+      <div id="tab-cookies" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-cookies">
 
         <!-- Policy gate -->
         <div class="callout" style="margin-bottom:var(--space-6)">
@@ -332,7 +495,7 @@
           <ol class="policy-list" style="margin-bottom:0">
             <li><span class="policy-num">1</span><span><strong>Minimum order:</strong> 2 dozen. Exception: "My Favorite Things" set (1-dozen min).</span></li>
             <li><span class="policy-num">2</span><span><strong>Lead time:</strong> 2&#8211;4 weeks. Rush orders within 7 days incur a 25% surcharge.</span></li>
-            <li><span class="policy-num">3</span><span><strong>Pickup &amp; Shipping.</strong> Pickup available in Middletown, DE and West Chester, PA. Sugar cookies can also be shipped anywhere within the US. Shipping and handling fees apply.</span></li>
+            <li><span class="policy-num">3</span><span><strong>Pickup &amp; Shipping.</strong> Pickup at Artisan Exchange in West Chester, PA and in Middletown, DE. Sugar cookies can also be shipped anywhere within the US. Shipping and handling fees apply.</span></li>
             <li><span class="policy-num">4</span><span><strong>Deposit:</strong> 50% non-refundable deposit due within 48 hours of invoice.</span></li>
             <li><span class="policy-num">5</span><span><strong>Balance:</strong> Remaining 50% due one month before pickup.</span></li>
             <li><span class="policy-num">6</span><span><strong>Changes:</strong> Theme/quantity changes accepted within 3 days of deposit only.</span></li>
@@ -395,20 +558,20 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="first_3">First Name <span class="required">*</span></label>
-                <input class="form-input" type="text" id="first_3" name="q3_name[first]" required placeholder="First name">
+                <input class="form-input" type="text" id="first_3" name="q3_name[first]" autocomplete="given-name" required placeholder="First name">
               </div>
               <div class="form-group">
                 <label class="form-label" for="last_3">Last Name <span class="required">*</span></label>
-                <input class="form-input" type="text" id="last_3" name="q3_name[last]" required placeholder="Last name">
+                <input class="form-input" type="text" id="last_3" name="q3_name[last]" autocomplete="family-name" required placeholder="Last name">
               </div>
             </div>
             <div class="form-group">
               <label class="form-label" for="input_4">Email <span class="required">*</span></label>
-              <input class="form-input" type="email" id="input_4" name="q4_email" required placeholder="you@example.com">
+              <input class="form-input" type="email" id="input_4" name="q4_email" autocomplete="email" spellcheck="false" required placeholder="you@example.com">
             </div>
             <div class="form-group">
               <label class="form-label" for="input_5_full">Phone Number <span class="required">*</span></label>
-              <input class="form-input" type="tel" id="input_5_full" name="q5_phoneNumber[full]" required placeholder="(000) 000-0000">
+              <input class="form-input" type="tel" id="input_5_full" name="q5_phoneNumber[full]" autocomplete="tel" inputmode="tel" required placeholder="(000) 000-0000">
             </div>
           </div>
 
@@ -484,12 +647,12 @@
               <label class="form-label">Pickup or Delivery <span class="required">*</span></label>
               <div class="radio-card-group">
                 <div class="radio-card">
-                  <input type="radio" id="pickup_middletown" name="q22_wouldYou" value="Middletown DE pickup" required>
-                  <label for="pickup_middletown">Middletown, DE &#8212; <strong>Sun 1&#8211;4 PM</strong></label>
+                  <input type="radio" id="pickup_westchester" name="q22_wouldYou" value="Artisan Exchange West Chester PA pickup" required>
+                  <label for="pickup_westchester">Artisan Exchange, West Chester, PA &#8212; <strong>Sat 10 AM&#8211;1 PM</strong></label>
                 </div>
                 <div class="radio-card">
-                  <input type="radio" id="pickup_westchester" name="q22_wouldYou" value="Artisan Exchange West Chester PA pickup">
-                  <label for="pickup_westchester">Artisan Exchange, West Chester, PA &#8212; <strong>Sat 10 AM&#8211;1 PM</strong></label>
+                  <input type="radio" id="pickup_middletown" name="q22_wouldYou" value="Middletown DE pickup">
+                  <label for="pickup_middletown">Middletown, DE &#8212; <strong>Sun 1&#8211;4 PM</strong></label>
                 </div>
                 <div class="radio-card">
                   <input type="radio" id="pickup_delivery" name="q22_wouldYou" value="Delivery (location-based fee)">
@@ -533,45 +696,87 @@
     </div>
   </section>
 
+</main>
+
   <footer class="footer">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-logo"><img src="../assets/logo-white-web.png" alt="Bachata Bakery"></div>
-        <p style="margin-top:16px;font-size:0.9rem;opacity:0.7">Authentic Latin-inspired desserts<br>made with love.</p>
+    <div class="frieze frieze--light" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-cols">
+        <div>
+          <h2>Bachata Bakery</h2>
+          <ul>
+            <li><a href="../products/">Products &amp; Pricing</a></li>
+            <li><a href="../presale/">Weekly Presale</a></li>
+            <li><a href="../cookie-class/">Cookie Class</a></li>
+            <li><a href="../faq/">FAQ</a></li>
+            <li><a href="../meet-the-baker/">Meet the Baker</a></li>
+            <li><a href="../order/">Order Now</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Pickup</h2>
+          <p>Artisan Exchange, West Chester, PA<br><span class="muted">Saturday · 10 AM – 1 PM</span></p>
+          <p style="margin-top: 10px">Middletown, DE<br><span class="muted">Sunday · 1 – 4 PM</span></p>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <p><a href="../faq/" data-contact>Contact</a></p>
+        </div>
+        <div>
+          <h2>Follow</h2>
+          <ul class="footer-social">
+            <li><a href="https://www.instagram.com/bachatabakery" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 .01 10.01A5 5 0 0 0 12 7zm6.4-.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 9.2A2.8 2.8 0 1 1 9.2 12 2.8 2.8 0 0 1 12 9.2z"/></svg></a></li>
+            <li><a href="https://www.tiktok.com/@bachatabakery" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.5 3c.4 2.6 1.9 4.4 4.5 4.8v3c-1.5 0-2.9-.5-4.1-1.3v6.7a6.2 6.2 0 1 1-6.2-6.2c.3 0 .7 0 1 .1v3.2a3 3 0 1 0 2.1 2.9V3h2.7z"/></svg></a></li>
+            <li><a href="https://www.facebook.com/people/Bachata-Bakery/61571899555540/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg></a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4>Contact</h4>
-        <p><a href="mailto:info@bachatabakery.com"><i class="fa-regular fa-envelope"></i> info@bachatabakery.com</a></p>
-        <p style="margin-top:8px"><a href="https://www.instagram.com/bachatabakery" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> @bachatabakery</a></p>
-        <p><a href="https://www.tiktok.com/@bachatabakery" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> @bachatabakery</a></p>
-        <p><a href="https://www.facebook.com/people/Bachata-Bakery/61571899555540/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Bachata Bakery</a></p>
+      <div class="cartouche-wrap">
+        <div class="cartouche">
+          <img src="../assets/bb-logo-480.png" alt="Bachata Bakery" width="480" height="455">
+        </div>
       </div>
-      <div>
-        <h4>Pickup Locations</h4>
-        <p>Middletown, DE — Sun 1–4 PM</p>
-        <p style="margin-top:4px">Artisan Exchange, West Chester, PA — Sat 10 AM–1 PM</p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <p><a href="../products/">Products &amp; Pricing</a></p>
-        <p><a href="../faq/">FAQ</a></p>
-        <p><a href="../meet-the-baker/">Meet the Baker</a></p>
-        <a href="../order/" class="btn btn-primary" style="display:inline-block;margin-top:var(--space-3)">Order Now</a>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Bachata Bakery. All rights reserved.</p>
+        <nav aria-label="Footer">
+          <a href="https://www.instagram.com/bachatabakery" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@bachatabakery" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.facebook.com/people/Bachata-Bakery/61571899555540/" target="_blank" rel="noopener">Facebook</a>
+        </nav>
       </div>
     </div>
-    <div class="footer-bottom"><p>&copy; 2026 Bachata Bakery. All rights reserved.</p></div>
   </footer>
 
+  <script src="../assets/js/gsap.min.js"></script>
+  <script src="../assets/js/ScrollTrigger.min.js"></script>
+  <script src="../assets/js/ScrollSmoother.min.js"></script>
+  <script src="../assets/js/motion.js?v=20261120k"></script>
   <script src="../script.js"></script>
   <script>
-    /* Immediate Sun–Wed gate (America/New_York) — matches assets/js/preorder-window.js */
+    /* Immediate gate — matches assets/js/preorder-window.js */
     (function () {
       try {
-        var wd = new Intl.DateTimeFormat('en-US', {
+        var fmt = new Intl.DateTimeFormat('en-US', {
           timeZone: 'America/New_York',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
           weekday: 'short'
-        }).format(new Date());
-        var open = wd === 'Sun' || wd === 'Mon' || wd === 'Tue' || wd === 'Wed';
+        });
+        var parts = {};
+        fmt.formatToParts(new Date()).forEach(function (p) {
+          if (p.type !== 'literal') parts[p.type] = p.value;
+        });
+        var vacation =
+          +parts.year < 2026 ||
+          (+parts.year === 2026 && +parts.month < 9) ||
+          (+parts.year === 2026 && +parts.month === 9 && +parts.day < 6);
+        var open = !vacation && (
+          parts.weekday === 'Sun' ||
+          parts.weekday === 'Mon' ||
+          parts.weekday === 'Tue' ||
+          parts.weekday === 'Wed'
+        );
         if (!open) {
           var formSection = document.getElementById('presale-form');
           var closedMsg = document.getElementById('presale-closed');
@@ -586,25 +791,44 @@
     })();
   </script>
   <script src="../assets/js/preorder-window.js"></script>
+  <script src="../assets/js/featured-flavor.js"></script>
   <script>
-    // Tab switching
-    function activateTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
+    // Tab switching (WAI-ARIA tabs: roving tabindex, arrow/Home/End keys, #hash state)
+    const tabBtns = [...document.querySelectorAll('.tab-btn')];
+    function activateTab(tabId, focus) {
+      tabBtns.forEach(b => {
+        const on = b.dataset.tab === tabId;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
       });
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      const btn = document.querySelector(`[data-tab="${tabId}"]`);
-      if (btn) { btn.classList.add('active'); btn.setAttribute('aria-selected', 'true'); }
-      const panel = document.getElementById(tabId);
-      if (panel) panel.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
     }
 
-    if (location.hash === '#tab-cookies') activateTab('tab-cookies');
+    const hashTab = location.hash.slice(1);
+    if (tabBtns.some(b => b.dataset.tab === hashTab)) activateTab(hashTab);
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    tabBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        activateTab(btn.dataset.tab);
+        history.replaceState(null, '', '#' + btn.dataset.tab);
+      });
+      btn.addEventListener('keydown', (e) => {
+        const n = tabBtns.length;
+        const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        activateTab(tabBtns[next].dataset.tab, true);
+        history.replaceState(null, '', '#' + tabBtns[next].dataset.tab);
+      });
     });
+
+    if (document.documentElement.classList.contains('use-native-preorder')) {
+      var nativeScript = document.createElement('script');
+      nativeScript.src = '../assets/js/order-native.js?v=20261130';
+      document.body.appendChild(nativeScript);
+    }
 
     // Presale contact form: collect native fields, hand off to Jotform via prefilled iframe
     const presaleForm = document.getElementById('presale-contact-form');
@@ -617,15 +841,6 @@
         const email  = document.getElementById('presale_email').value;
         const phone  = document.getElementById('presale_phone').value;
         const pickup = presaleForm.querySelector('input[name="presale_deliveryOptions"]:checked');
-        const time   = document.getElementById('presale_time').value; // "HH:MM" 24h
-
-        let hour = '', minute = '', period = '';
-        if (time) {
-          let [h, m] = time.split(':').map(Number);
-          period = h >= 12 ? 'pm' : 'am';
-          hour   = String(h % 12 === 0 ? 12 : h % 12);
-          minute = String(m).padStart(2, '0');
-        }
 
         const params = new URLSearchParams({
           'name[first]': first,
@@ -633,9 +848,6 @@
           email: email,
           'phoneNumber[full]': phone,
           deliveryOptions: pickup ? pickup.value : '',
-          'whatTime[hour]': hour,
-          'whatTime[minute]': minute,
-          'whatTime[period]': period,
         });
 
         document.getElementById('presale-jotform-iframe').src =

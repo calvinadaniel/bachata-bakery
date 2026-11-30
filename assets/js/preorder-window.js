@@ -13,7 +13,7 @@
  *   - order page form gate (#presale-form / #presale-closed / #jump-btn-wrap)
  *
  * Optional override before this script:
- *   window.BACHATA_API_BASE = 'https://bachatabakery.com/cinnamon-roll-order-form';
+ *   window.BACHATA_API_BASE = 'https://bachatabakery.com/bachata-bakery-bookings';
  */
 (function () {
   'use strict';
@@ -34,7 +34,7 @@
     var path = window.location.pathname || '/';
     var match = path.match(/^(\/bachata-bakery(?=\/|$))/);
     var root = match ? match[1] : '';
-    return root + '/cinnamon-roll-order-form';
+    return root + '/bachata-bakery-bookings';
   }
 
   function statusUrl() {
@@ -369,8 +369,15 @@
           email +
           (phone ? '\nPhone: ' + phone : '')
       );
-      window.location.href =
-        'mailto:info@bachatabakery.com?subject=' + subject + '&body=' + bodyText;
+      window.location.href = window.BachataContact
+        ? BachataContact.mailto({
+            subject: 'Notify me when weekly orders open',
+            body:
+              'Please notify me when Bachata Bakery weekly preorders reopen.\n\nEmail: ' +
+              email +
+              (phone ? '\nPhone: ' + phone : ''),
+          })
+        : 'mailto:' + ['info', 'bachatabakery.com'].join('@') + '?subject=' + subject + '&body=' + bodyText;
       setNotifyStatus('Opening your email app to finish signup…', false);
       if (submitBtn) submitBtn.disabled = false;
       return;

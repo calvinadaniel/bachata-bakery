@@ -1,7 +1,11 @@
 # Native preorder form — go-live checklist
 
-Takes the native Square order form (`/order-demo/` + `cinnamon-roll-order-form/`)
-from local sandbox to taking real payments on bachatabakery.com.
+Takes the native Square order form (`/order-demo/` + `bachata-bakery-bookings/`,
+formerly `cinnamon-roll-order-form/`) from local sandbox to taking real payments
+on bachatabakery.com. Cookie-class booking on **dev** uses the same backend
+(`/api/classes.php`, `/api/class-checkout.php`); apply `schema-classes.sql` once
+per database and point the Square webhook at
+`…/bachata-bakery-bookings/api/webhook/square.php`.
 
 Do it in two passes: **dev first** (dev.bachatabakery.com, Square sandbox), then
 **production**. Never commit a `.env`; keep them outside the repo
@@ -29,16 +33,16 @@ or the Hostinger CLI `hosting databases create`). Names and users come out as
 
 - [ ] Create the **dev** database + user; note name, user, password.
 - [ ] Create the **production** database + user.
-- [ ] For each: phpMyAdmin → select the database → Import → `cinnamon-roll-order-form/schema.sql`.
+- [ ] For each: phpMyAdmin → select the database → Import → `bachata-bakery-bookings/schema.sql`.
       Expect four tables: `orders`, `order_caps`, `store_settings`, `checkout_attempts`.
 
 ## 3. Dev pass (Square sandbox)
 
-- [ ] Create `C:\secure\bachata-dev.env` from `cinnamon-roll-order-form/.env.example`:
+- [ ] Create `C:\secure\bachata-dev.env` from `bachata-bakery-bookings/.env.example`:
   - `APP_ENV=sandbox`, the **sandbox** Square app id / location / token
   - `DB_HOST=localhost`, the dev `DB_NAME` / `DB_USER` / `DB_PASS`
   - hCaptcha site key + secret, `ADMIN_PASS`, `BAKERY_TIMEZONE=America/New_York`
-  - `WEBHOOK_URL=https://dev.bachatabakery.com/cinnamon-roll-order-form/api/webhook/square.php`
+  - `WEBHOOK_URL=https://dev.bachatabakery.com/bachata-bakery-bookings/api/webhook/square.php`
 - [ ] Square Developer Dashboard (**Sandbox**) → Webhooks → add subscription:
       URL above, events `payment.created` and `payment.updated`. Copy its
       **signature key** into `SQUARE_WEBHOOK_SIG_KEY`.
@@ -52,7 +56,7 @@ or the Hostinger CLI `hosting databases create`). Names and users come out as
   helpers, tests, schema are refused).
 - [ ] On <https://dev.bachatabakery.com/order-demo/>: place a sandbox order with
       card `4111 1111 1111 1111` and a decline with `4000 0000 0000 0002`.
-- [ ] <https://dev.bachatabakery.com/cinnamon-roll-order-form/admin/> — the paid
+- [ ] <https://dev.bachatabakery.com/bachata-bakery-bookings/admin/> — the paid
       order appears with items and pickup time; the declined one shows **Failed**.
 - [ ] Square Sandbox Dashboard → Webhooks → the deliveries show **200**.
 - [ ] **Client IP check (CDN):** place one attempt from home Wi-Fi and one from
@@ -68,7 +72,7 @@ or the Hostinger CLI `hosting databases create`). Names and users come out as
 - [ ] Create `C:\secure\bachata-prod.env` like the dev one but with:
   - `APP_ENV=production`, the **production** Square app id / location / token
   - the production database credentials
-  - `WEBHOOK_URL=https://bachatabakery.com/cinnamon-roll-order-form/api/webhook/square.php`
+  - `WEBHOOK_URL=https://bachatabakery.com/bachata-bakery-bookings/api/webhook/square.php`
 - [ ] Square Developer Dashboard (**Production**) → Webhooks → same two events,
       production URL; copy the signature key into `SQUARE_WEBHOOK_SIG_KEY`.
 - [ ] Deploy the backend (the script refuses the file if anything above is off):

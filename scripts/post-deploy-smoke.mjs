@@ -76,6 +76,10 @@ async function runClassCard(page, base) {
   await openPage(page, `${base}/cookie-class/`);
   const link = page.locator('a[href*="?class="][href*="#book"]').first();
   if ((await link.count()) !== 1) throw new Error('no class card link with ?class= and #book');
+  const venue = link.locator('xpath=ancestor::details[1]');
+  if ((await venue.count()) === 1 && (await venue.getAttribute('open')) === null) {
+    await venue.locator('summary').click();
+  }
   await link.scrollIntoViewIfNeeded();
   await link.click();
   await page.waitForURL(/#book/, { timeout: checkTimeout });

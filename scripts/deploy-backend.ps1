@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-  Upload the order backend (cinnamon-roll-order-form/) to Hostinger using the Hostinger CLI.
+  Upload the order backend (bachata-bakery-bookings/) to Hostinger using the Hostinger CLI.
 
 .DESCRIPTION
-  Uploads the PHP API, webhook and admin files into public_html/cinnamon-roll-order-form
-  (or public_html/dev/cinnamon-roll-order-form for -Target dev) over TUS, then smoke-tests
+  Uploads the PHP API, webhook and admin files into public_html/bachata-bakery-bookings
+  (or public_html/dev/bachata-bakery-bookings for -Target dev) over TUS, then smoke-tests
   that the API answers and that private paths (.env, helpers, tests, schema) are refused.
 
   Only the files in $BackendFiles can be uploaded. Never uploaded: tests/, setup/, docs,
@@ -35,20 +35,28 @@ param(
 $ErrorActionPreference = 'Stop'
 $Username   = 'u983304174'
 $Domain     = 'bachatabakery.com'
-$Root       = Join-Path (Split-Path -Parent $PSScriptRoot) 'cinnamon-roll-order-form'
+$Root       = Join-Path (Split-Path -Parent $PSScriptRoot) 'bachata-bakery-bookings'
 $IsDev      = $Target -eq 'dev'
-$RemoteBase = if ($IsDev) { 'dev/cinnamon-roll-order-form/' } else { 'cinnamon-roll-order-form/' }
-$SiteUrl    = if ($IsDev) { "https://dev.$Domain/cinnamon-roll-order-form" } else { "https://$Domain/cinnamon-roll-order-form" }
+$RemoteBase = if ($IsDev) { 'dev/bachata-bakery-bookings/' } else { 'bachata-bakery-bookings/' }
+$SiteUrl    = if ($IsDev) { "https://dev.$Domain/bachata-bakery-bookings" } else { "https://$Domain/bachata-bakery-bookings" }
 
 $BackendFiles = @(
   '.htaccess',
   'api/checkout.php', 'api/config.php', 'api/menu.php', 'api/status.php', 'api/notify.php',
+  'api/classes.php', 'api/class-checkout.php',
   'api/helpers/.htaccess', 'api/helpers/db.php', 'api/helpers/catalog.php', 'api/helpers/checkout_lib.php',
   'api/helpers/square.php', 'api/helpers/store.php', 'api/helpers/captcha.php', 'api/helpers/cap.php',
   'api/helpers/time_gate.php', 'api/helpers/webhook_lib.php',
+  'api/helpers/class_catalog.php', 'api/helpers/class_checkout_lib.php', 'api/helpers/class_store.php',
+  'api/helpers/mailer.php',
+  'emails/class-confirmation.html',
   'api/webhook/.htaccess', 'api/webhook/square.php',
   'admin/index.php', 'admin/login.php', 'admin/logout.php', 'admin/auth.php', 'admin/window.php', 'admin/dashboard.php',
-  'admin/actions/cap-override.php', 'admin/actions/force-close.php', 'admin/actions/pause.php', 'admin/actions/export-csv.php'
+  'admin/admin.css', 'admin/chrome.php', 'admin/users.php', 'admin/bachata-bakery-red-logo-landscape.jpeg',
+  'admin/classes.php', 'admin/class-edit.php', 'admin/class-bookings.php',
+  'admin/actions/cap-override.php', 'admin/actions/force-close.php', 'admin/actions/pause.php', 'admin/actions/export-csv.php',
+  'admin/actions/class-save.php', 'admin/actions/class-seed-nov.php', 'admin/actions/class-seed-candyland.php', 'admin/actions/class-seed-snuggles.php', 'admin/actions/class-seed-hockessin.php', 'admin/actions/class-migrate.php',
+  'schema-classes.sql'
 )
 
 if (-not (Get-Command hostinger -ErrorAction SilentlyContinue)) {
@@ -101,12 +109,12 @@ function Assert-EnvFile([string]$Path) {
 }
 
 if (-not $Files -or $Files.Count -eq 0) { $Files = $BackendFiles }
-$Files = $Files | ForEach-Object { (($_ -replace '\\', '/') -replace '^\./', '') -replace '^cinnamon-roll-order-form/', '' } | Select-Object -Unique
+$Files = $Files | ForEach-Object { (($_ -replace '\\', '/') -replace '^\./', '') -replace '^bachata-bakery-bookings/', '' } | Select-Object -Unique
 
 $plan = foreach ($rel in $Files) {
   if ($BackendFiles -notcontains $rel) { throw "Refusing to upload '$rel' (not in the backend allowlist)." }
   $full = Join-Path $Root $rel
-  if (-not (Test-Path -LiteralPath $full -PathType Leaf)) { throw "File not found: cinnamon-roll-order-form/$rel" }
+  if (-not (Test-Path -LiteralPath $full -PathType Leaf)) { throw "File not found: bachata-bakery-bookings/$rel" }
   [pscustomobject]@{ Remote = "$RemoteBase$rel"; Full = $full; Size = (Get-Item -LiteralPath $full).Length; Secret = $false }
 }
 

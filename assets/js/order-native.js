@@ -1,7 +1,7 @@
 /**
  * Bachata Bakery — native weekly preorder form (Square Web Payments SDK)
  *
- * Talks to cinnamon-roll-order-form/api:
+ * Talks to bachata-bakery-bookings/api:
  *   GET  menu.php      items, prices, pickup options, open state, items left this week
  *   GET  config.php    public Square app id / location id / env / hCaptcha site key
  *   POST checkout.php  token + captcha + order → Square order + payment
@@ -11,7 +11,7 @@
  * check must be completed before any payment method is used.
  *
  * Optional override before this script:
- *   window.BACHATA_API_BASE = 'https://bachatabakery.com/cinnamon-roll-order-form';
+ *   window.BACHATA_API_BASE = 'https://bachatabakery.com/bachata-bakery-bookings';
  */
 (function () {
   'use strict';
@@ -40,7 +40,7 @@
       return window.BACHATA_API_BASE.replace(/\/$/, '');
     }
     var match = (window.location.pathname || '/').match(/^(\/bachata-bakery(?=\/|$))/);
-    return (match ? match[1] : '') + '/cinnamon-roll-order-form';
+    return (match ? match[1] : '') + '/bachata-bakery-bookings';
   }
 
   function dollars(cents) {
@@ -582,7 +582,7 @@
       [menu, config] = await Promise.all([getJson('/api/menu.php'), getJson('/api/config.php')]);
     } catch (err) {
       console.error('[BachataBakery] order form setup failed:', err);
-      $('menu-groups').textContent = 'The order form is unavailable right now. Please refresh or email info@bachatabakery.com.';
+      $('menu-groups').textContent = 'The order form is unavailable right now. Please refresh or use Contact in the footer.';
       $('card-container').textContent = '';
       return;
     }

@@ -1,14 +1,47 @@
 # Bachata Bakery — folder-based URLs (/products/, /faq/, …)
+
+# Never serve notes, secrets, or backups. robots.txt, llms.txt, and the
+# 32-hex IndexNow key file must stay public.
+<FilesMatch "\.(txt|md|env|log|bak|sql|ini|json)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^(robots\.txt|llms\.txt|[0-9a-f]{32}\.txt)$">
+    Require all granted
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
 
-    # Legacy: /page.html → /page/
-    RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
-    RewriteRule ^ %1/ [R=301,L]
+    # Retired WordPress staging copy
+    RewriteRule ^stg(/|$) - [G,L]
+
+    # Legacy cinnamon-rolls URL → weekly presale
+    RewriteRule ^cinnamon-rolls(/.*)?$ /presale/ [R=301,L]
+
+    # HTTPS + apex in one hop (avoids http://www → https://www → apex)
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^ https://bachatabakery.com%{REQUEST_URI} [R=301,L]
+
+    # /index.html and /dir/index.html → /, /dir/
+    RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L]
+
+    # Legacy /page.html → /page/ (real .html files, e.g. Search Console verification, are left alone)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+    RewriteRule ^ /%1/ [R=301,L]
 
     # Add trailing slash for page directories (not files)
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteCond %{REQUEST_URI} !/$
     RewriteRule ^(.+)$ $1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
 </IfModule>

@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+Disallow: /design-demos/
+Disallow: /brand-styleguide/
+Disallow: /order-demo/
+Disallow: /brag-output/
+Disallow: /brag-output-2026-09-16-153124/
+Disallow: /order-walkthrough/
+Disallow: /bachata-bakery-bookings/
+Disallow: /social-studio/
+Disallow: /.cursor/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://bachatabakery.com/sitemap.xml

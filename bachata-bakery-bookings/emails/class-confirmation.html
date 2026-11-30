@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You're booked — {{CLASS_TITLE}}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#FDF6E6;">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{{PREHEADER}}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FDF6E6;">
+    <tr>
+      <td align="center" style="padding:28px 12px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#FEF7E7;border:1px solid #E2C7A5;">
+          <tr>
+            <td align="center" style="background-color:#FDF6E6;padding:16px 32px 12px;text-align:center;">
+              <img src="https://bachatabakery.com/assets/bb-logo-480.png" width="126" height="120" alt="Bachata Bakery" style="display:block;margin:0 auto;border:0;outline:none;text-decoration:none;width:126px;height:auto;">
+              <p style="margin:6px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6A0513;">You're booked</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#A87951;height:4px;font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="padding:32px 32px 0;">
+              <p style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.4;color:#1F0D08;">Hi {{CUSTOMER_NAME}},</p>
+              <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.5;color:#1F0D08;">{{LEAD}}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:22px 32px 0;">
+              <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:36px;line-height:1.1;color:#6A0513;">{{CLASS_TITLE}}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:22px 32px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#6A0513;">
+                <tr>
+                  <td style="padding:16px 18px;">
+                    <p style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#E2C7A5;">Reference</p>
+                    <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:0.04em;color:#FEF7E7;">{{BOOKING_REF}}</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:8px 32px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="width:92px;padding:14px 0;border-bottom:1px solid #E2C7A5;font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#A87951;vertical-align:top;">When</td>
+                  <td style="padding:14px 0;border-bottom:1px solid #E2C7A5;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.4;color:#1F0D08;">{{DATE_LABEL}}<br>{{TIME_LABEL}}</td>
+                </tr>
+                <tr>
+                  <td style="width:92px;padding:14px 0;border-bottom:1px solid #E2C7A5;font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#A87951;vertical-align:top;">Where</td>
+                  <td style="padding:14px 0;border-bottom:1px solid #E2C7A5;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.4;color:#1F0D08;">{{VENUE}}</td>
+                </tr>
+                <tr>
+                  <td style="width:92px;padding:14px 0;border-bottom:1px solid #E2C7A5;font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#A87951;vertical-align:top;">Tickets</td>
+                  <td style="padding:14px 0;border-bottom:1px solid #E2C7A5;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.4;color:#1F0D08;">{{SUMMARY}}</td>
+                </tr>
+                <tr>
+                  <td style="width:92px;padding:14px 0;font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#A87951;vertical-align:top;">Total</td>
+                  <td style="padding:14px 0;font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.4;color:#6A0513;">{{AMOUNT}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          {{RECEIPT_BLOCK}}
+          <tr>
+            <td style="padding:24px 32px 32px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.5;color:#1F0D08;">
+              Questions? <a href="mailto:info@bachatabakery.com" style="color:#6A0513;text-decoration:underline;">info@bachatabakery.com</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#6A0513;padding:18px 32px;text-align:center;">
+              <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:13px;letter-spacing:0.04em;color:#E2C7A5;">Bachata Bakery · {{YEAR}}</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
